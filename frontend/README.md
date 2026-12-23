@@ -1,6 +1,6 @@
 # Frontend
 
-Giao diện React + Vite cho Tutor Management.
+Giao diện React + Vite cho Tutor's Notebook.
 
 ## Lệnh
 

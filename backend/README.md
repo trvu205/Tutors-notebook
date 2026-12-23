@@ -1,6 +1,6 @@
 # Backend
 
-Spring Boot API cho Tutor Management. Cấu hình qua biến môi trường (xem `.env.example`).
+Spring Boot API cho Tutor's Notebook. Cấu hình qua biến môi trường (xem `.env.example`).
 
 ## Chạy local
 

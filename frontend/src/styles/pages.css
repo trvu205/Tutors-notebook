@@ -1,0 +1,2613 @@
+/* =========================================================================
+   PAGES — style riêng cho từng màn hình (chỉ những gì component chung chưa có).
+   ========================================================================= */
+
+/* ---------- Auth (Login / Register) ---------- */
+.auth-submit {
+  margin-top: var(--sp-1);
+}
+
+.auth-footer {
+  text-align: center;
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-input .input {
+  padding-right: 56px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}
+
+.password-toggle:hover {
+  background: var(--bg-hover);
+  color: var(--text-strong);
+}
+
+/* Khung chung cho đăng nhập và đăng ký */
+.login-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+  padding: 24px 16px;
+  background: #102345;
+  color: #17243b;
+  font-family: var(--font-sans);
+}
+
+.login-wordmark {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+
+.login-content {
+  width: min(470px, 100%);
+  padding: 34px 40px;
+  border-radius: 24px;
+  background: var(--bg-surface);
+  box-shadow: 0 20px 64px rgb(10 25 52 / 28%);
+}
+
+.login-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .87;
+}
+
+.login-content h1 {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+  color: #132340;
+}
+
+.login-content h1::after {
+  content: ".";
+  color: var(--brand-600);
+}
+
+.login-page .auth-subtitle,
+.login-page .auth-footer {
+  color: var(--slate-muted);
+  font-size: var(--fs-base);
+}
+
+.login-page .auth-subtitle {
+  text-align: center;
+  margin: 8px 0 26px;
+  text-wrap: pretty;
+}
+
+.login-page form {
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.login-page .field-label {
+  color: #273954;
+  font-weight: 600;
+}
+
+.login-input {
+  position: relative;
+  color: var(--slate-muted);
+}
+
+.login-input > svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.login-input:focus-within > svg {
+  color: var(--brand-600);
+}
+
+.login-page .input,
+.login-page .btn-block {
+  height: 50px;
+  border-radius: 11px;
+}
+
+.login-page .input {
+  padding-left: 44px;
+  background: var(--bg-surface);
+}
+
+.login-page .password-toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  color: var(--slate-muted);
+}
+
+.login-page .password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.login-page .password-input input[type="text"] + .password-toggle::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+  box-shadow: 0 1.5px white;
+}
+
+.login-page .auth-submit {
+  gap: 9px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.login-page .auth-submit:not(:focus-visible) {
+  box-shadow: 0 3px 7px color-mix(in srgb, var(--brand-700) 14%, transparent);
+}
+
+.login-page .login-arrow {
+  width: 19px;
+  height: 19px;
+  transform: rotate(180deg);
+}
+
+.login-page .auth-google {
+  margin-top: 18px;
+}
+
+.login-page .login-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--fs-base);
+  color: var(--slate-muted);
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  height: 1px;
+  background: var(--border);
+  flex: 1;
+}
+
+.auth-google .login-google-mark {
+  width: 19px;
+  height: 19px;
+}
+
+.login-page .auth-footer {
+  margin-top: 24px;
+}
+
+.login-page .auth-footer a {
+  color: var(--brand-600);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-page .auth-footer a:hover {
+  text-decoration: underline;
+}
+
+.register-content {
+  width: min(620px, 100%);
+  padding-block: 26px;
+}
+
+.register-form .field-hint,
+.register-form .opt {
+  color: var(--slate-muted);
+}
+
+.login-content .register-form,
+.register-row {
+  display: grid;
+  gap: 14px 18px;
+}
+
+.register-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 600px) {
+  .register-row { grid-template-columns: minmax(0, 1fr); }
+  .login-content .register-form, .register-row { row-gap: 10px; }
+  .register-form .field { gap: 4px; }
+  .register-content { width: min(470px, 100%); }
+  .login-page .register-content h1 { font-size: clamp(22px, 6.5vw, 30px); }
+}
+
+@media (max-height: 820px), (max-width: 600px) {
+  .login-page .register-content { padding-block: 20px; }
+  .register-content .login-wordmark { margin-bottom: 12px; }
+  .login-page .register-content .auth-subtitle { margin-bottom: 16px; }
+  .register-form .input, .register-form .btn-block { height: 44px; }
+  .register-content .auth-google { margin-top: 12px; gap: 10px; }
+  .login-page .register-content .auth-footer { margin-top: 14px; }
+}
+
+@media (max-width: 540px) {
+  .login-page { padding: 16px 12px; }
+  .login-photo { object-position: 25% center; }
+  .login-content { padding: 28px clamp(16px, 6vw, 32px); border-radius: 20px; }
+  .login-wordmark {
+    margin-bottom: 20px;
+    font-size: 19px;
+  }
+
+  .login-wordmark svg { width: 32px; height: 30px; }
+  .login-page .input { font-size: 16px; }
+  .login-page .auth-subtitle { margin: 8px 0 24px; }
+  .login-page .auth-footer { text-wrap: balance; }
+  .login-content h1 { font-size: clamp(26px, 7.7vw, 34px); }
+}
+
+@media (max-height: 740px) {
+  .login-page { padding-block: 12px; }
+  .login-content { padding-block: 22px; }
+  .login-wordmark { margin-bottom: 16px; }
+  .login-page .auth-subtitle { margin-bottom: 20px; }
+  .login-page form { gap: 14px; }
+  .login-page .auth-footer { margin-top: 18px; }
+}
+
+@media (max-height: 620px) {
+  .login-page .input, .login-page .btn-block { height: 44px; }
+  .login-page .auth-google, .login-page .auth-footer { margin-top: 12px; }
+  .login-page .auth-subtitle { margin-bottom: 14px; }
+}
+
+/* ---------- Month picker (học phí) ---------- */
+.month-picker {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.month-picker .select {
+  width: 124px;
+  min-width: 0;
+}
+
+.month-picker-year {
+  width: 84px;
+  padding-inline: 4px;
+  text-align: center;
+}
+
+/* ---------- Thống kê điểm ---------- */
+.kpi-strip {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.kpi {
+  display: flex;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--sp-4) var(--sp-5);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.kpi + .kpi {
+  border-left: 1px solid var(--border);
+}
+
+.kpi:hover {
+  background: var(--bg-subtle);
+  text-decoration: none;
+  color: inherit;
+}
+
+.kpi-label {
+  display: flex;
+  font-weight: var(--fw-medium);
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  /* Ô hẹp: chia đều 2 dòng ("Tổng học phí / tháng 11") thay vì để 1 chữ trơ trọi ở dòng dưới */
+  text-wrap: balance;
+}
+
+.kpi-label svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-faint);
+}
+
+.kpi-value {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-strong);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.kpi-meta {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.kpi-warning .kpi-value {
+  color: var(--warning-600);
+}
+
+.kpi-warning .kpi-label svg {
+  color: var(--warning-600);
+}
+
+/* Hàng số liệu nhỏ dưới thanh tiến độ */
+.figure-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+}
+
+.figure-row dt {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.figure-row dt .status {
+  white-space: normal;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.figure-row dd {
+  overflow-wrap: anywhere;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+
+.tuition-progress-head {
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.tuition-progress-head .num {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+
+.deadline-tag {
+  margin-left: var(--sp-2);
+}
+
+.assignment-deadline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* Danh sách việc cần làm */
+.todo-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--sp-3) var(--sp-4);
+  color: var(--text-strong);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+.todo-item:hover {
+  background: var(--bg-subtle);
+  text-decoration: none;
+  color: var(--text-strong);
+}
+
+.todo-item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--warning-600);
+}
+
+.todo-item span {
+  flex: 1;
+}
+
+.todo-item .todo-arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--text-faint);
+}
+
+/* Danh sách dòng gọn trong panel (lịch hôm nay, bài cần làm, lịch sắp tới) */
+.item-list > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 10px var(--sp-4);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.item-row:hover {
+  background: var(--bg-subtle);
+  color: inherit;
+  text-decoration: none;
+}
+
+.item-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.item-title {
+  display: flex;
+  overflow-wrap: anywhere;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-strong);
+}
+
+.item-title a {
+  color: inherit;
+}
+
+a.item-row:hover .item-title,
+.item-title a:hover {
+  color: var(--brand-700);
+}
+
+.item-sub {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Cột ngày/giờ bên trái mỗi dòng */
+.item-date {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-width: 72px;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+
+.item-date > span {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
+  color: var(--text-muted);
+}
+
+.item-today {
+  font-weight: var(--fw-medium);
+}
+
+.item-row.is-done .item-date,
+.item-row.is-done .item-title {
+  color: var(--text-muted);
+}
+
+/* Danh sách người (học sinh mới thêm) */
+.person-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 10px var(--sp-4);
+}
+
+.person-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.person-link {
+  text-decoration: none;
+}
+
+.person-link:hover .person-name {
+  color: var(--brand-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@container (max-width: 800px) {
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi:nth-child(3) {
+    border-left: none;
+  }
+
+  .kpi:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+}
+
+@container (max-width: 960px) {
+  .kpi-value {
+    font-size: var(--fs-xl);
+  }
+}
+
+@media (max-width: 640px) {
+  .kpi {
+    padding: var(--sp-3);
+  }
+
+  .kpi-value {
+    font-size: var(--fs-lg);
+  }
+
+  .figure-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+}
+
+@container (max-width: 439px) {
+  .kpi-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kpi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .kpi + .kpi {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .kpi-meta {
+    grid-column: 1 / -1;
+  }
+
+  .kpi-label .status {
+    white-space: normal;
+  }
+}
+
+/* ---------- Học sinh ---------- */
+.toolbar-select {
+  width: auto;
+  min-width: 160px;
+}
+
+.cell-truncate {
+  display: block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.credentials {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-4) 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.credentials div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.credentials dt {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.credentials dd {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-muted);
+  color: var(--text-strong);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Hồ sơ học sinh ---------- */
+.profile-panel {
+  padding: var(--panel-space);
+}
+
+.profile-panel .panel-title {
+  margin-bottom: var(--sp-5);
+}
+
+.profile-main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-5);
+}
+
+.profile-facts {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-subjects {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--border);
+}
+
+.profile-subjects-label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.tab-panel {
+  margin-top: var(--panel-space);
+}
+
+.weekday {
+  display: inline-block;
+  width: 26px;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+/* Chip chọn nhanh (thời lượng buổi học) */
+.chip-row {
+  display: flex;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}
+
+.chip:hover {
+  border-color: var(--gray-300);
+  color: var(--text-strong);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--brand-600);
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+/* Chọn nhiều ngày học trong tháng (ClassSessionForm — chế độ "Nhiều buổi") */
+.multi-date {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.multi-date-head {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.multi-date-head .chip-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.multi-date-head .chip {
+  height: var(--control-h);
+  padding: 0;
+}
+
+.multi-date-month {
+  width: 100%;
+  min-width: 0;
+}
+
+.multi-date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  padding: var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+}
+
+.multi-date-dow {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}
+
+.multi-date-day {
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  color: var(--text);
+  font-size: var(--fs-xs);
+}
+
+.multi-date-day:hover:not(:disabled) {
+  border-color: var(--brand-600);
+}
+
+.multi-date-day.is-today {
+  font-weight: var(--fw-semibold, 600);
+  color: var(--brand-700);
+}
+
+.multi-date-day[aria-pressed="true"] {
+  border-color: var(--brand-600);
+  background: var(--brand-600);
+  color: #fff;
+}
+
+.cal-event-subject {
+  font-size: var(--fs-xs);
+  color: inherit;
+  font-weight: var(--fw-medium);
+}
+
+.tg-col .cal-event-subject {
+  grid-column: 1 / -1;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-event.no-subject .cal-event-subject {
+  display: none;
+}
+
+.deadline-input {
+  max-width: 260px;
+}
+
+/* Nhận xét */
+.comment-composer {
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.comment-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+
+.comment-list .comment + .comment {
+  border-top: 1px solid var(--border);
+}
+
+.comment {
+  padding: var(--panel-space);
+}
+
+.comment-private {
+  background: var(--bg-subtle);
+}
+
+.comment-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-1);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.comment-meta strong {
+  font-size: var(--fs-sm);
+  color: var(--text-strong);
+  font-weight: var(--fw-semibold);
+}
+
+.comment-body {
+  max-width: 74ch;
+  line-height: 1.65;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Bảng tóm tắt dạng nhãn — giá trị (học phí 1 học sinh) */
+.summary-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.summary-list > div + div {
+  border-top: 1px solid var(--border);
+}
+
+.summary-list dt {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.summary-list dd {
+  font-size: var(--fs-sm);
+  color: var(--text-strong);
+  font-weight: var(--fw-medium);
+  text-align: right;
+}
+
+.summary-list .summary-total dd {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+}
+
+.summary-note {
+  display: block;
+  margin-top: 2px;
+}
+
+.panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* Danh sách checkbox (chọn môn học) */
+.check-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px var(--sp-2);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.check-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  color: var(--text-strong);
+  cursor: pointer;
+}
+
+.check-list-item:hover {
+  background: var(--bg-hover);
+}
+
+.check-list-item input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand-600);
+}
+
+@media (max-width: 640px) {
+  /* Tên đã có ở tiêu đề trang -> bỏ avatar, dồn thông tin thành 2 cột cho gọn */
+  .profile-main .avatar {
+    display: none;
+  }
+
+  .profile-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3) var(--sp-4);
+  }
+
+  .check-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel-actions .btn {
+    flex: 1;
+  }
+}
+
+/* ---------- Lịch dạy/học (ScheduleCalendar) ---------- */
+.cal-empty {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.cal-range {
+  justify-self: end;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+/* Dải thống kê của kỳ đang xem: chia ô bằng đường kẻ, không đóng khung riêng */
+.cal-stats {
+  display: grid;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+
+.cal-stats > div {
+  padding: var(--sp-3) var(--panel-space);
+}
+
+.cal-stats > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.cal-stats dt {
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+
+.cal-stats dd {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--brand-800);
+  overflow-wrap: anywhere;
+}
+
+/* Thẻ buổi học (dùng chung cho lưới giờ, hàng "Chưa có giờ" và danh sách trên điện thoại) */
+.cal-event {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 3px 8px 4px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--brand-25);
+  overflow: hidden;
+  cursor: default;
+}
+
+.tg-col .cal-event {
+  position: absolute;
+  z-index: 1;
+}
+
+.cal-event:hover {
+  z-index: 2;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 14%);
+}
+
+.cal-event-time {
+  flex-shrink: 0;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-bold);
+  color: inherit;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-event-title {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: inherit;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 18px;
+}
+
+a.cal-event-title:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.cal-event-note {
+  font-size: var(--fs-xs);
+  color: inherit;
+  line-height: 22px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Buổi ngắn (< 45 phút): giờ và tên trên cùng 1 dòng */
+.cal-event.is-short {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+.cal-event.is-short .cal-event-note {
+  display: none;
+}
+
+.cal-event.is-narrow {
+  padding-left: 6px;
+  padding-right: 4px;
+}
+
+.cal-event.is-narrow .cal-event-note {
+  display: none;
+}
+
+/* Tên học sinh không bao giờ bị co lại nhường chỗ cho ghi chú */
+.cal-event-time,
+.cal-event-title {
+  flex-shrink: 0;
+}
+
+/* Trên lưới giờ: ghi chú chỉ hiện số dòng vừa thẻ (--note-lines do ScheduleCalendar tính) */
+.tg-col .cal-event-note {
+  -webkit-line-clamp: var(--note-lines, 2);
+}
+
+.cal-event.no-note .cal-event-note {
+  display: none;
+}
+
+/* Buổi 45–119 phút: giờ + tên chung 1 dòng, ghi chú chiếm cả bề ngang bên dưới */
+.cal-event.is-compact {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  column-gap: 6px;
+}
+
+.cal-event.is-compact .cal-event-note {
+  grid-column: 1 / -1;
+}
+
+.cal-event.is-short .cal-event-title {
+  flex-shrink: 1;
+  min-width: 0;
+  font-size: var(--fs-xs);
+}
+
+.cal-event .btn-xs {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  margin: 0;
+}
+
+.cal-event-actions {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  gap: 2px;
+}
+
+.cal-event .cal-event-actions .btn-xs {
+  position: static;
+  background: #fff;
+  color: #334155;
+}
+
+.cal-event-flat {
+  background: var(--bg-surface);
+  overflow-wrap: anywhere;
+}
+
+/* Nút xóa trong thẻ buổi học: nhỏ, chỉ hiện rõ khi rê chuột (luôn hiện trên màn hình cảm ứng) */
+.btn-xs.btn-icon {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: var(--radius-xs);
+}
+
+.btn-xs svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (hover: hover) {
+  .cal-event .btn-xs {
+    opacity: 0;
+  }
+
+  /* Nút xóa chỉ hiện khi rê chuột (nổi trên nền trắng) -> không cần chừa chỗ, tên có thêm 18px */
+  .cal-event-title {
+    padding-right: 0;
+  }
+
+  .cal-event:hover .btn-xs,
+  .cal-event .btn-xs:focus-visible {
+    opacity: 1;
+    background: var(--bg-surface);
+  }
+}
+
+/* Lưới tuần theo giờ: giữ đủ chỗ cho mốc giờ và 7 cột ngày. */
+.tg-scroll {
+  overflow-x: auto;
+}
+
+.tg-row {
+  display: grid;
+  grid-template-columns: 60px repeat(7, minmax(0, 1fr));
+}
+
+.tg-head {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.tg-corner,
+.tg-gutter,
+.tg-gutter-label {
+  border-right: 1px solid var(--border);
+}
+
+.tg-dayhead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 8px 4px;
+  min-width: 0;
+}
+
+.tg-dayhead + .tg-dayhead,
+.tg-untimed-cell + .tg-untimed-cell,
+.tg-col + .tg-col {
+  border-left: 1px solid var(--border);
+}
+
+.tg-dayname {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+
+.tg-daytotal {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.tg-daytotal.is-zero {
+  color: var(--text-faint);
+}
+
+/* Hôm nay: chỉ đánh dấu ở tiêu đề (ngày tô nền như lịch tháng), không tô cả cột */
+.tg-daydate {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+}
+
+.tg-dayhead.is-today .tg-daydate {
+  background: var(--brand-600);
+  color: var(--text-on-brand);
+}
+
+.tg-dayhead.is-today .tg-dayname {
+  color: var(--brand-700);
+}
+
+.tg-untimed {
+  border-bottom: 1px solid var(--border);
+}
+
+.tg-gutter-label {
+  padding: 8px 6px;
+  font-size: var(--fs-base);
+  line-height: 1.3;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.tg-untimed-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  min-width: 0;
+}
+
+.tg-body {
+  position: relative;
+}
+
+.tg-gutter {
+  position: relative;
+}
+
+.tg-hour {
+  position: absolute;
+  right: 8px;
+  transform: translateY(-50%);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  padding: 0 2px;
+}
+
+.tg-hour:first-child {
+  transform: translateY(2px);
+}
+
+.tg-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Mỗi ô = 30 phút: kẻ liền ở đầu giờ, kẻ mờ ở nửa giờ */
+.tg-slot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 var(--slot-height);
+  padding: 0 6px;
+  border: none;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: transparent;
+  font-size: var(--fs-base);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.tg-slot:nth-child(even) {
+  border-top-color: var(--gray-100);
+  border-top-style: dashed;
+}
+
+.tg-slot svg {
+  width: 12px;
+  height: 12px;
+}
+
+.tg-slot.is-clickable {
+  cursor: pointer;
+}
+
+.tg-slot.is-clickable:hover {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+/* Lịch tháng */
+.month-head,
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.month-head {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.month-head div {
+  padding: 8px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.month-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  min-height: clamp(82px, 10vh, 112px);
+  padding: 6px;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  background: var(--bg-surface);
+  font: inherit;
+  text-align: left;
+}
+
+.month-cell:nth-child(-n + 7) {
+  border-top: none;
+}
+
+.month-cell:nth-child(7n + 1) {
+  border-left: none;
+}
+
+button.month-cell:hover {
+  background: var(--bg-subtle);
+}
+
+.month-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-strong);
+}
+
+.month-cell.is-today .month-date {
+  background: var(--brand-600);
+  color: var(--text-on-brand);
+}
+
+.month-events {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.month-event {
+  display: flex;
+  gap: 4px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--brand-25);
+  font-size: var(--fs-xs);
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.month-event .num {
+  color: inherit;
+  font-weight: var(--fw-bold);
+  flex-shrink: 0;
+}
+
+.month-event-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.month-more {
+  padding-left: 8px;
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+}
+
+/* Số buổi: chỉ hiện trên điện thoại (thay cho danh sách buổi trong ô) */
+.month-count {
+  display: none;
+}
+
+/* Danh sách tuần trên điện thoại */
+.agenda-day {
+  display: flex;
+}
+
+.agenda-day + .agenda-day {
+  border-top: 1px solid var(--border);
+}
+
+.agenda-day-header {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 84px;
+  padding: 10px var(--sp-3);
+  border-right: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.agenda-day-name {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+
+.agenda-day-date {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+
+.agenda-day.is-today .agenda-day-header {
+  background: var(--brand-50);
+  box-shadow: inset 2px 0 0 var(--brand-600);
+}
+
+.agenda-day.is-today .agenda-day-name,
+.agenda-day.is-today .agenda-day-date {
+  color: var(--brand-700);
+}
+
+.agenda-day-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  padding: var(--sp-2);
+}
+
+.agenda-empty {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+.agenda-add {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: none;
+  font: inherit;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.agenda-add svg {
+  width: 14px;
+  height: 14px;
+}
+
+.agenda-add:hover {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+/* Form ghi buổi học: không phụ thuộc bộ chọn giờ AM/PM của hệ điều hành. */
+.session-time-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+.session-form .field-label .opt {
+  display: inline-block;
+}
+
+.modal-overlay:has(.session-form) {
+  align-items: center;
+  padding-top: var(--sp-4);
+  padding-bottom: var(--sp-4);
+}
+
+.modal:has(.session-form) {
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+  max-height: calc(100svh - var(--sp-8));
+  overflow: hidden;
+}
+
+.modal:has(.session-form) > .modal-header {
+  flex-shrink: 0;
+  background: linear-gradient(100deg, var(--brand-25), var(--bg-surface) 72%);
+}
+
+.modal:has(.session-form) > .modal-body {
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  padding: 0;
+  scroll-padding-bottom: 76px;
+}
+
+.session-form { padding: var(--sp-5) var(--sp-5) 0; }
+.session-form .segmented { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.session-form .segmented button { justify-content: center; min-height: 36px; white-space: normal; }
+.session-form textarea::placeholder { color: var(--text-muted); opacity: 1; }
+
+.session-form .modal-actions {
+  position: sticky;
+  bottom: 0;
+  margin-block: 0;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+
+/* Thời lượng luôn chiếm trọn hàng, nhãn từng nút không bị tách đôi. */
+.duration-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.duration-row .input-affix {
+  min-width: 0;
+}
+
+.duration-row .chip {
+  height: var(--control-h);
+}
+
+@media (max-width: 640px) {
+  .page-header-main {
+    flex-basis: auto;
+  }
+
+  .modal-overlay:has(.session-form) {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal:has(.session-form) {
+    max-width: none;
+    max-height: 94svh;
+  }
+
+  .session-form .input,
+  .session-form .select,
+  .session-form .chip,
+  .session-form .multi-date-day {
+    min-height: 40px;
+  }
+
+  .duration-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .duration-row .chip-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .duration-row .chip {
+    padding-inline: 4px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cal-stats {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cal-stats > div:nth-child(3) {
+    border-left: none;
+  }
+
+  .cal-stats > div:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+
+  .cal-stats dd {
+    font-size: var(--fs-md);
+  }
+
+  .month-cell {
+    align-items: center;
+    min-height: 56px;
+    padding: 4px 2px;
+  }
+
+  .month-date {
+    align-self: center;
+  }
+
+  .month-events {
+    display: none;
+  }
+
+  .month-count {
+    display: inline-grid;
+    place-items: center;
+    border-radius: var(--radius-full);
+    min-width: 22px;
+    background: var(--brand-50);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--brand-700);
+  }
+}
+
+/* ---------- Bài tập & bài nộp ---------- */
+.link-reset {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.table a.link-subtle {
+  font-weight: var(--fw-regular);
+  color: var(--text);
+}
+
+.table a.link-subtle:hover {
+  color: var(--brand-700);
+}
+
+.table a.status-link {
+  font-weight: var(--fw-medium);
+  color: var(--warning-600);
+}
+
+.prose {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-weight: var(--fw-regular);
+}
+
+.submission-list .submission + .submission {
+  border-top: 1px solid var(--border);
+}
+
+.submission {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--sp-3);
+  padding: var(--panel-space);
+}
+
+.submission-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.submission-who {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  background: var(--bg-muted);
+}
+
+.score strong {
+  font-size: var(--fs-md);
+  color: var(--text-strong);
+}
+
+.score-success {
+  background: var(--success-50);
+}
+
+.score-success strong {
+  color: var(--success-600);
+}
+
+.score-danger {
+  background: var(--danger-50);
+}
+
+.score-danger strong {
+  color: var(--danger-600);
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.file-row > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+}
+
+.file-name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--sp-1);
+}
+
+.submission-note {
+  font-size: var(--fs-sm);
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.feedback {
+  padding: var(--sp-3);
+  border-left: 3px solid var(--brand-200);
+  background: var(--brand-25);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+}
+
+.feedback-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--brand-700);
+}
+
+.feedback p {
+  font-size: var(--fs-sm);
+  color: var(--text-strong);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.grade-form {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.grade-fields {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--sp-3);
+}
+
+.grade-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* ---------- Xem trước file ---------- */
+.preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6);
+  background: rgba(20, 21, 19, 0.72);
+  animation: fade-in 120ms var(--ease);
+}
+
+.preview-box {
+  display: flex;
+  flex-direction: column;
+  width: min(1040px, 100%);
+  height: min(88svh, 100%);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px var(--sp-3) 10px var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.preview-header > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+}
+
+.preview-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  background: var(--gray-100);
+  overflow: auto;
+}
+
+.preview-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.preview-unsupported {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 640px) {
+  .grade-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .file-row {
+    flex-wrap: wrap;
+  }
+
+  .file-actions {
+    width: 100%;
+  }
+
+  .file-actions .btn {
+    flex: 1;
+  }
+
+  .preview-overlay {
+    padding: 0;
+  }
+
+  .preview-box {
+    height: 100svh;
+    border-radius: 0;
+  }
+}
+
+/* ---------- Học phí ---------- */
+.kpi-strip-static .kpi:hover {
+  background: none;
+}
+
+.kpi-label .status {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* ---------- Phiếu học phí ---------- */
+.slip-layout {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5);
+  align-items: start;
+  overflow-y: auto;
+}
+
+.slip-controls {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.slip-options {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.slip-options legend {
+  margin-bottom: var(--sp-2);
+}
+
+.slip-options .text-faint {
+  color: var(--text-faint);
+}
+
+/* Phiếu rộng hơn bản cũ, có lề và giới hạn để không chiếm kín khung. */
+.slip-preview {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--sp-4);
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+/* Ảnh xuất dùng kích thước phiếu đang xem; bản in dùng khổ riêng bên dưới. */
+.slip {
+  flex: none;
+  width: 100%;
+  max-width: 600px;
+  min-width: 0;
+  padding: 28px 26px 20px;
+  background: #ffffff;
+  color: var(--gray-900);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  border-top: 6px solid var(--brand-600);
+}
+
+.slip p,
+.slip h2,
+.slip h3,
+.slip dl,
+.slip dd {
+  margin: 0;
+}
+
+.slip-head {
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--gray-200);
+  text-align: center;
+}
+
+.slip-brand {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-700);
+}
+
+.slip .slip-title {
+  margin: 6px 0 8px;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--gray-900);
+}
+
+.slip-student strong {
+  font-weight: var(--fw-semibold);
+}
+
+.slip-meta,
+.slip-dim {
+  color: var(--gray-500);
+}
+
+.slip-meta {
+  font-size: var(--fs-sm);
+}
+
+.slip-lines {
+  display: grid;
+  gap: 6px;
+  padding: 14px 0;
+}
+
+.slip-lines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.slip-lines dt {
+  color: var(--gray-600);
+}
+
+.slip-lines dd {
+  font-weight: var(--fw-medium);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.slip-session-count dt {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--gray-900);
+}
+
+.slip-session-count strong {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.slip .slip-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--gray-50);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.slip-dates > span:first-child {
+  color: var(--gray-500);
+}
+
+.subject-color-chip {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.subject-color-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.subject-color-control input,
+.session-color-row > input {
+  width: 40px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  cursor: pointer;
+}
+
+.session-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.session-color-row > input {
+  flex-shrink: 0;
+}
+
+.session-color-list {
+  border-top: 1px solid var(--border);
+}
+
+.slip-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+}
+
+.slip-date-badge {
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+.slip-table {
+  width: 100%;
+  margin-bottom: 14px;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.slip-table th {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--gray-200);
+  font-weight: var(--fw-semibold);
+  color: var(--gray-500);
+  text-align: left;
+}
+
+/* Ngày/giờ giữ đủ chỗ; phần nhận xét dùng chiều rộng còn lại. */
+.slip-table th:nth-child(-n + 2) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.slip-table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: top;
+}
+
+.slip-table .slip-num {
+  text-align: right;
+}
+
+.slip-table .slip-nowrap {
+  width: 1%;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.slip-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--brand-50);
+  color: var(--brand-800);
+}
+
+.slip-total strong {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.slip-total-label {
+  display: grid;
+  gap: 2px;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+}
+
+.slip .slip-status {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--warning-600);
+}
+
+.slip .slip-status.is-paid {
+  color: var(--success-600);
+}
+
+.slip-block {
+  margin-top: 16px;
+}
+
+.slip .slip-block h3 {
+  margin-bottom: 4px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+}
+
+/* Nằm giữa "Ngày học" (đã có margin-bottom) và khối Tổng -> chỉ cần cách dưới */
+.slip .slip-session-notes {
+  margin: 0 0 14px;
+}
+
+.slip-session-notes ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.slip-session-notes li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px;
+}
+
+.slip-note-date {
+  color: var(--gray-500);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slip-note-cell {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.slip-faint {
+  color: var(--gray-300);
+}
+
+/* ---------- Cắt ảnh QR (Cài đặt) ---------- */
+.qr-crop-stage {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-muted);
+  overflow: hidden; /* bóng tối quanh khung cắt không tràn ra ngoài */
+  touch-action: none;
+  user-select: none;
+}
+
+.qr-crop-frame {
+  position: relative;
+  line-height: 0;
+}
+
+.qr-crop-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+}
+
+.qr-crop-box {
+  position: absolute;
+  border: 2px solid #ffffff;
+  outline: 1px solid var(--brand-600);
+  box-shadow: 0 0 0 9999px rgba(28, 30, 26, 0.55);
+  cursor: move;
+}
+
+.qr-crop-handle {
+  position: absolute;
+  right: -9px;
+  bottom: -9px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: var(--brand-600);
+  cursor: nwse-resize;
+}
+
+.slip-block p,
+.slip-closing {
+  white-space: pre-line;
+}
+
+/* Thanh toán: QR một hàng riêng, to (ảnh dọc chụp màn hình app ngân hàng bị giới hạn chiều cao) */
+.slip-pay {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--gray-150);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.slip-qr {
+  display: block;
+  width: 100%;
+  max-width: 240px; /* QR đã cắt vuông (Cài đặt ➔ Cắt lại): 240px là to, dễ quét */
+  max-height: 340px; /* ảnh dọc chưa cắt không được chiếm cả phiếu */
+  object-fit: contain;
+}
+
+.slip-pay-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.slip-account {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.slip .slip-transfer {
+  margin-top: 6px;
+  color: var(--gray-600);
+}
+
+.slip-transfer strong {
+  color: var(--gray-900);
+}
+
+.slip .slip-closing {
+  margin-top: 16px;
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--gray-600);
+  text-align: center;
+}
+
+.slip-foot {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--gray-200);
+  font-size: var(--fs-xs);
+  color: var(--gray-500);
+  text-align: center;
+}
+
+/* Bản in chỉ hiện khi in (portal ngoài #root) */
+.slip-print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body > *:not(.slip-print-root) {
+    display: none !important;
+  }
+
+  .slip-print-root {
+    display: flex;
+    justify-content: center;
+  }
+
+  .slip {
+    width: 600px;
+    max-width: 100%;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .slip-table tr {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 900px) {
+  .slip-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+  }
+
+  .slip-preview {
+    position: static;
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .slip-layout + .modal-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Cài đặt: ô xem trước ảnh QR */
+.stack-sm {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.qr-upload-preview {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  padding: var(--sp-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.qr-upload-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.qr-upload-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.payment-settings-grid {
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+.payment-settings-actions {
+  margin-top: var(--sp-4);
+}
+
+@media (max-width: 900px) {
+  .payment-settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.qr-upload-empty svg {
+  width: 32px;
+  height: 32px;
+  color: var(--text-faint);
+}
+
+.kpi-unit {
+  margin-left: 2px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+
+/* Học phí của 1 học sinh: khối hẹp để nhãn và số tiền không cách nhau quá xa */
+.tuition-panel {
+  max-width: 720px;
+}
+
+/* ---------- Học sinh: tài liệu đề bài & tài khoản ---------- */
+.section-label {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.assignment-attachments {
+  border-top: 1px solid var(--border);
+}
+
+.account-panel {
+  max-width: 640px;
+}
+
+.account-username {
+  align-self: flex-start;
+  font-size: var(--fs-base);
+}
+
+.account-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* ---------- Điểm số ---------- */
+.text-faint {
+  color: var(--text-faint);
+}
+
+.tab-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}

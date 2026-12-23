@@ -1,0 +1,31 @@
+# Dependencies và kết quả build
+node_modules/
+dist/
+dist-ssr/
+target/
+
+# Biến môi trường chứa mật khẩu, API key
+.env
+.env.*
+*.env
+!.env.example
+
+# File người dùng tải lên và nhật ký
+uploads/
+*.log
+
+# Cấu hình cá nhân của trình soạn thảo
+.idea/
+.vscode/
+.claude/
+*.iml
+
+# Bản sao Git cũ sẽ dùng ở bước tiếp theo
+.git-backup/
+
+# File hệ điều hành
+.DS_Store
+Thumbs.db
+
+# Tài liệu nội bộ (báo cáo rà soát, kế hoạch) — chỉ giữ trên máy
+docs/internal/

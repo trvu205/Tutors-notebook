@@ -1,0 +1,7 @@
+/* Điểm vào duy nhất của hệ thống style — main.jsx chỉ import file này. */
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./layout.css";
+@import "./pages.css";
+@import "./ai.css";

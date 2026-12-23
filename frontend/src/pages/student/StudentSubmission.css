@@ -1,0 +1,11 @@
+.student-upload-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.student-upload-title svg { color: var(--brand-600); }
+.student-upload { overflow-wrap: anywhere; }
+.student-upload h3 { font-size: var(--fs-md); margin-bottom: var(--sp-1); }
+.student-upload .form { margin-top: var(--sp-2); }
+.student-upload .btn-primary { min-height: 44px; }

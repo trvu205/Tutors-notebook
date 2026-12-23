@@ -1,0 +1,191 @@
+/* Lịch giáo viên giữ các khung giờ trống để ghi buổi trực tiếp. */
+.teacher-sessions .page-header { margin-bottom: 0; }
+.teacher-sessions .page-actions .select { width: 190px; text-overflow: ellipsis; }
+.teacher-sessions .tg-row { grid-template-columns: 68px repeat(7, minmax(0, 1fr)); }
+.teacher-sessions .tg-hour { font-size: var(--fs-base); }
+.teacher-sessions .cal-stats dt { font-size: var(--fs-xs); font-weight: inherit; }
+.teacher-sessions .cal-stats dd {
+  font-size: var(--fs-lg);
+  color: var(--text-strong);
+  font-weight: var(--fw-semibold);
+}
+.session-dialog-title, .session-person a, .session-hours-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.session-dialog-title svg { color: var(--brand-600); flex: none; }
+.sessions-board .assignment-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.session-tools {
+  display: grid;
+  gap: var(--sp-3);
+  align-items: center;
+  padding: var(--sp-4) var(--panel-space);
+}
+.session-tools > * { min-width: 0; }
+.session-tools .select { text-overflow: ellipsis; }
+.session-tools input::placeholder { color: var(--text-muted); opacity: 1; }
+.cal-toolbar { grid-template-columns: minmax(160px, 25%) 1fr auto; }
+.teacher-sessions .cal-toolbar { grid-template-columns: auto minmax(155px, 21%) 1fr auto; }
+.list-tools { grid-template-columns: 1fr minmax(180px, 24%) 180px; }
+.session-hours-toggle {
+  justify-content: space-between;
+  padding: var(--sp-2) var(--panel-space);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  border-bottom: 1px solid var(--border);
+}
+.session-hours-toggle .link-btn { min-height: 28px; }
+.sessions-board .tg-dayhead.is-today { background: var(--brand-50); }
+.sessions-board .cal-event { border-radius: 6px; }
+.month-cell[aria-hidden] { background: var(--bg-subtle); }
+
+@media (min-width: 1121px) and (max-height: 780px) {
+  .sessions-board { gap: var(--sp-3); }
+  .sessions-board .assignment-list-heading, .session-tools { padding-block: 10px; }
+  .sessions-board .assignment-filters { padding-block: 6px; }
+  .sessions-board .assignment-filters button { min-height: 38px; }
+  .sessions-board .cal-stats > div { padding-block: 8px; }
+  .sessions-board .cal-stats dd { margin-top: 0; font-size: var(--fs-lg); }
+  .sessions-board .tg-dayhead { padding-block: 4px; }
+  .sessions-board .month-cell { min-height: 68px; }
+  .session-hours-toggle { padding-block: 3px; }
+}
+
+/* Danh sách nhật ký, không dùng cột học sinh và thao tác trên tài khoản học sinh. */
+.session-table {
+  table-layout: fixed;
+  border-spacing: 0;
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.session-table :is(th, td) { border-top: 1px solid var(--border); padding: var(--sp-4) var(--sp-3); }
+.session-table th {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-weight: var(--fw-semibold);
+  padding-block: var(--sp-3);
+}
+.session-table :is(th, td):first-child { padding-left: var(--panel-space); }
+.session-table :is(th, td):last-child { padding-right: var(--panel-space); }
+.session-table th:first-child { width: 148px; }
+.session-table th:nth-child(2) { width: 145px; }
+.session-table th:nth-child(3) { width: 20%; }
+.teacher-sessions .session-table th:nth-child(4) { width: 18%; }
+.teacher-sessions .session-table th:last-child { width: 152px; text-align: right; }
+.session-table tbody tr:is(:hover, :focus-within) { background: var(--brand-25); }
+.session-table .tag, .session-table .subject-color-chip {
+  font-size: var(--fs-sm);
+  border-radius: var(--radius-full);
+  padding: 3px 10px;
+  max-width: 100%;
+}
+.session-day time, .session-hours strong { display: block; white-space: nowrap; }
+.session-hours strong { color: var(--text-strong); }
+.session-day .tag { margin-top: var(--sp-1); }
+.session-hours .text-muted { font-size: var(--fs-sm); }
+.session-person a { font-weight: var(--fw-medium); }
+.session-note { white-space: pre-line; }
+.session-buttons .row-actions { display: flex; gap: 4px; justify-content: end; }
+.session-buttons .btn { min-height: 38px; }
+.session-buttons .btn-icon { width: 38px; }
+.sessions-board .btn-danger-text { color: var(--danger-600); }
+
+@container (max-width: 970px) {
+  .teacher-sessions .tg-row { grid-template-columns: 54px repeat(7, minmax(0, 1fr)); }
+  .teacher-sessions .tg-hour { font-size: var(--fs-sm); right: 4px; }
+  .teacher-sessions .tg-col .cal-event { padding-inline: 4px; }
+  .teacher-sessions .tg-col .cal-event-time { font-size: var(--fs-xs); }
+  .session-tools { gap: var(--sp-2); }
+  .teacher-sessions .cal-toolbar { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .session-tools .select { padding-inline: 9px 24px; background-position: right 5px center; }
+  .cal-range { font-size: var(--fs-md); }
+  .session-table, .session-table tbody { display: block; }
+  .session-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .session-table tr {
+    display: grid;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-3);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "day hours" "subject hours" "note note";
+    padding: var(--sp-4) var(--panel-space);
+    border-top: 1px solid var(--border);
+  }
+  .teacher-sessions .session-table tr {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas: "person day hours" "subject note buttons";
+  }
+  .session-table tbody tr td, .session-table tbody tr td:is(:first-child, :last-child) { padding: 0; border: 0; }
+  .session-day { grid-area: day; }
+  .session-hours { grid-area: hours; text-align: right; }
+  .session-person { grid-area: person; }
+  .session-subject { grid-area: subject; }
+  .session-buttons { grid-area: buttons; }
+  .session-note { grid-area: note; }
+  .session-note:has(.text-faint) { display: none; }
+  .session-day time { display: inline; }
+  .session-day .tag { margin: 0 0 0 6px; }
+  .tg-col .cal-event { padding-inline: 4px; }
+  .tg-col .cal-event-time { font-size: var(--fs-sm); }
+  .tg-dayname, .tg-daytotal { font-size: var(--fs-xs); }
+}
+@container (max-width: 800px) {
+  .teacher-sessions .tg-col .cal-event-time { font-size: 13px; }
+  .teacher-sessions .cal-toolbar, .list-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .list-tools .search-input { grid-column: 1 / -1; }
+  .teacher-sessions .cal-toolbar .segmented { justify-self: start; }
+  .cal-range { justify-self: start; }
+  .cal-nav { justify-self: end; }
+  .cal-stats > div { padding: var(--sp-3); }
+  .cal-stats dd { font-size: var(--fs-md); }
+}
+@container (max-width: 670px) {
+  .teacher-sessions .page-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .teacher-sessions .page-actions .select { width: 100%; }
+  .teacher-sessions .page-actions .segmented { grid-column: 2; grid-row: 1; }
+  .teacher-sessions .page-actions .segmented button { flex: 1; justify-content: center; }
+  .cal-toolbar { grid-template-columns: 1fr auto; }
+  .sessions-board:not(.teacher-sessions) .cal-toolbar .select { grid-column: 1 / -1; }
+  .teacher-sessions .session-table tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "person hours" "day hours" "subject subject" "note note" "buttons buttons";
+  }
+  .session-day time { display: block; }
+  .session-day .tag { margin: var(--sp-1) 0 0; }
+  .sessions-board .assignment-filters button { justify-content: center; }
+  .sessions-board .assignment-filters button svg { display: none; }
+  .session-day .tag { white-space: normal; }
+}
+@media (max-width: 1120px) {
+  .sessions-board .cal-event-flat { padding: 8px; }
+  .cal-event-flat .cal-event-title { white-space: normal; }
+  .cal-event-flat .cal-event-note { display: block; }
+  .cal-event-flat .cal-event-actions { position: static; justify-content: end; gap: var(--sp-2); }
+  .cal-event-flat .cal-event-actions .btn-xs { width: 36px; height: 34px; opacity: 1; }
+}
+@container (max-width: 520px) {
+  .teacher-sessions .page-actions .segmented svg { display: none; }
+  .teacher-sessions .page-actions .segmented button { padding-inline: 4px; }
+  .sessions-board .assignment-filters button { flex-direction: column; gap: 3px; padding: 6px 1px; }
+  .sessions-board .assignment-filters .num { padding-block: 0; }
+  .cal-range { grid-column: 1 / -1; justify-self: center; }
+  .cal-nav { grid-column: 1 / -1; justify-self: center; gap: var(--sp-2); }
+  .session-tools { padding: var(--sp-3); }
+  .sessions-board .cal-stats dt { font-size: var(--fs-sm); }
+  .session-buttons .btn { border: 1px solid var(--border); min-height: 40px; }
+}
+@container (max-width: 345px) {
+  .teacher-sessions .page-actions .select, .teacher-sessions .page-actions .segmented { grid-column: 1 / -1; grid-row: auto; }
+  .teacher-sessions .page-actions .segmented { grid-row: 2; }
+  .teacher-sessions .page-actions .btn { padding-inline: 2px; font-size: var(--fs-sm); }
+  .teacher-sessions .cal-toolbar, .session-tools.list-tools { grid-template-columns: minmax(0, 1fr); }
+  .sessions-board .assignment-filters button { font-size: var(--fs-sm); }
+  .cal-stats > div { padding: 8px; }
+  .agenda-day-header { width: 69px; padding-inline: 6px; }
+  .agenda-day-body { padding: 5px; }
+}

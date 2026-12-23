@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="330" viewBox="0 0 1600 330" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#c4deff" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#bfd9fa"/>
+      <stop offset=".68" stop-color="#ffdfd1"/>
+      <stop offset="1" stop-color="#fff4da"/>
+    </linearGradient>
+    <radialGradient id="dawn">
+      <stop stop-color="#ffefce"/>
+      <stop offset=".45" stop-color="#ffddce" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffc1bc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridge" x2=".1" y2="1">
+      <stop stop-color="#8daedb"/>
+      <stop offset="1" stop-color="#e0eaff"/>
+    </linearGradient>
+    <linearGradient id="snow" x2=".15" y2="1">
+      <stop stop-color="#fff9f3"/>
+      <stop offset=".52" stop-color="#edf5ff"/>
+      <stop offset="1" stop-color="#c6dcf6"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#384d78"/>
+      <stop offset="1" stop-color="#1d3357"/>
+    </linearGradient>
+    <linearGradient id="needles" x2=".8" y2=".3">
+      <stop stop-color="#1a3c65"/>
+      <stop offset="1" stop-color="#4574a1"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#fff4b8"/>
+      <stop offset="1" stop-color="#ff973b"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fffad6"/>
+      <stop offset=".23" stop-color="#ffcb69" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffa248" stop-opacity="0"/>
+    </radialGradient>
+    <g id="light">
+      <circle r="8" fill="url(#glow)"/>
+      <circle r="1.8" fill="#fff9d7"/>
+    </g>
+    <path id="star" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10Z" fill="#fff"/>
+    <path id="spruce" d="M0-115l-9 35 4-2-12 30 7-3-15 30 9-4-15 29h62L16-29l9 4-15-30 7 3L5-82l4 2Z"/>
+    <g id="copse">
+      <use href="#spruce" transform="scale(.52 .73)"/>
+      <use href="#spruce" transform="translate(20) scale(.38 .48)"/>
+      <use href="#spruce" transform="translate(36) scale(.48 .61)"/>
+      <use href="#spruce" transform="translate(56) scale(.7 .99)"/>
+      <use href="#spruce" transform="translate(80) scale(.52 .67)"/>
+      <use href="#spruce" transform="translate(96) scale(.32 .42)"/>
+      <use href="#spruce" transform="translate(110) scale(.55 .83)"/>
+      <use href="#spruce" transform="translate(134) scale(.58 .64)"/>
+    </g>
+    <g id="forest">
+      <use href="#copse"/>
+      <use href="#copse" transform="translate(149) scale(.72 .74)"/>
+      <use href="#copse" transform="translate(257) scale(1.1 .93)"/>
+      <use href="#copse" transform="translate(415) scale(.67 .58)"/>
+    </g>
+
+    <!-- Các tầng cành thông phủ tuyết. -->
+    <g id="bough">
+      <path fill="url(#needles)" d="M0-70Q-19-24-61-5L-47-6-55 2-29-4-32 1-7-6 0-3 27 1 22-4 52 1 45-5 62-4Q24-19 0-70Z"/>
+      <path fill="#c3ddfc" d="M0-70Q-15-36-39-22L-33-23-54-11-44-12-63-5Q-52-1-30-10L-33-7-7-17-10-12 5-16 30-8 25-12Q47-3 63-4L46-13 53-12Q19-30 0-70Z"/>
+      <path fill="#f6fbff" d="M0-70Q-17-34-39-22L-34-23-54-11-44-12-63-5Q-25-13-14-28L-18-21-2-32 8-27 4-33Q14-26 34-20Q14-37 0-70Z"/>
+    </g>
+    <g id="fir">
+      <path fill="#264667" d="M-5 0L0-156 5 0Z"/>
+      <use href="#bough" y="-12"/>
+      <use href="#bough" transform="translate(0 -39) scale(.9 1.04)"/>
+      <use href="#bough" transform="translate(0 -66) scale(.74 1)"/>
+      <use href="#bough" transform="translate(0 -91) scale(.6 .92)"/>
+      <use href="#bough" transform="translate(0 -116) scale(.46 .87)"/>
+      <use href="#bough" transform="translate(0 -139) scale(.32 .84)"/>
+    </g>
+    <g id="window">
+      <rect width="18" height="23" rx="1" fill="url(#glass)"/>
+      <path stroke="#744a37" stroke-width="2" d="M9 0v23M0 10h18"/>
+      <path stroke="#d8e8fa" stroke-width="3" d="M-2 24h22"/>
+    </g>
+    <g id="chalet">
+      <path fill="none" stroke="white" stroke-linecap="round" opacity=".65" stroke-width="6" d="M34-89c-3-17 23-12 20-28s-15-18 3-32"/>
+      <path fill="#96574d" d="M26-58v-36h14v36Z"/>
+      <rect fill="#fff" x="23" y="-97" width="20" height="6" rx="3"/>
+      <path fill="url(#wood)" d="M-65 0v-48l43-46h58l41 50V0Z"/>
+      <path fill="#536686" d="M-65 0v-48l43-46 43 49V0Z"/>
+      <path fill="#2e4466" d="M-76-41l54-63h60l50 63H16l-38-44-38 44Z"/>
+      <path fill="#bbd5f2" d="M-22-104h61l52 60H23Z"/>
+      <path fill="#f9fcff" d="M-82-43l53-65q4-4 13-4h52q7 0 11 6l49 60q2 7-7 5l-7-4H27l-49-55-51 60q-9 4-9-3Z"/>
+      <path fill="#ebf5ff" d="M18-49h72l4 7-16 1-4 5-4-5H43l-3 8-3-8H22Z"/>
+      <path fill="#293b58" d="M-39 0v-40h34V0Z"/>
+      <path fill="url(#glass)" d="M-34 0v-36h24V0Z"/>
+      <path stroke="#805442" stroke-width="2" d="M-22-36v36M-34-23h24"/>
+      <use href="#window" x="31" y="-32"/>
+      <use href="#window" x="54" y="-32"/>
+      <circle cx="-22" cy="-60" r="10" fill="url(#glass)"/>
+      <path stroke="#624839" stroke-width="2" d="M-22-70v20M-32-60h20"/>
+      <path stroke="#ffdf83" stroke-width="1.8" fill="none" d="M-69-38l47-55 45 54h58"/>
+      <use href="#light" x="-65" y="-43"/><use href="#light" x="-49" y="-62"/>
+      <use href="#light" x="-35" y="-78"/><use href="#light" x="-22" y="-93"/>
+      <use href="#light" x="-6" y="-74"/><use href="#light" x="7" y="-58"/>
+      <use href="#light" x="23" y="-39"/><use href="#light" x="41" y="-39"/>
+      <use href="#light" x="59" y="-39"/><use href="#light" x="77" y="-39"/>
+      <ellipse cx="-22" cy="-19" rx="36" ry="38" fill="url(#glow)" opacity=".36"/>
+    </g>
+  </defs>
+  <!-- Bình minh, núi và các lớp rừng xa. -->
+  <path fill="url(#sky)" d="M0 0h1600v330H0Z"/>
+  <ellipse cx="516" cy="166" rx="435" ry="163" fill="url(#dawn)"/>
+  <circle cx="516" cy="157" r="58" fill="#fff8e0"/>
+  <g fill="#fff" opacity=".7">
+    <path d="M278 148q78-6 201 0-74 5-201 0M559 124q61-6 152 0-76 4-152 0M399 167q106-5 235 0-155 5-235 0"/>
+    <path d="M997 121q94-6 170 0-72 4-170 0M1154 144q113-6 242 0-82 6-242 0"/>
+  </g>
+  <path fill="url(#ridge)" d="M0 84l121 58 79-47 64 35 19-4 123 67 67-12 41 8 108-45 15 5 48-31 102 48 123-83 140 64 93-36 105 64 103-38 24 2 132-68 93 37v163H0Z"/>
+  <path fill="url(#snow)" d="M123 141l77-46 64 35 19-4 50 28-57-11 4 8-47-25 8 11-41-28-36 27 7-11ZM601 153l21-9 15 5 48-31 61 29-34-5 10 10-38-25-36 32-14-5ZM787 166l123-83 140 64-79-29 9 12-57-28-5 6-13-9-36 45 7-23-30 26 3-9ZM1143 111l105 64-69-27 5 10-41-38-38 18ZM1375 139l132-68 93 37v12l-60-22 8 16-43-28-63 50 23-33Z"/>
+  <path fill="#9dbde0" d="M0 128q116-30 212 27t302 51q166-26 269-55t302 24q102 29 190-1t325-63v173H0Z"/>
+  <g fill="#87a9d0" opacity=".85">
+    <use href="#forest" transform="translate(-24 214) scale(.86 .64)"/>
+    <use href="#forest" transform="translate(410 221) scale(.62 .26)"/>
+    <use href="#forest" transform="translate(716 205) scale(.77 .46)"/>
+    <use href="#forest" transform="translate(1096 224) scale(.72 .49)"/>
+    <use href="#forest" transform="translate(1450 193) scale(.78 .62)"/>
+  </g>
+  <path fill="url(#snow)" d="M0 208C237 157 372 219 568 212S754 173 992 189s315 17 608-32v173H0Z"/>
+  <g fill="#668bb6">
+    <use href="#forest" transform="translate(-10 255) scale(.76 .81)"/>
+    <use href="#forest" transform="translate(688 242) scale(.6 .4)"/>
+    <use href="#forest" transform="translate(984 238) scale(.82 .6)"/>
+    <use href="#forest" transform="translate(1380 238) scale(.89 .99)"/>
+  </g>
+  <path fill="url(#snow)" d="M0 214Q156 184 408 223T850 212T1220 226Q1401 179 1600 194V330H0Z"/>
+
+  <!-- Hệ thống đèn và nhà gỗ cạnh sườn đồi. -->
+  <use href="#fir" transform="translate(32 266) scale(.76 1.09)"/>
+  <use href="#fir" transform="translate(85 247) scale(.52 .65)"/>
+  <use href="#fir" transform="translate(268 253) scale(.68 .8)"/>
+  <use href="#chalet" transform="translate(183 252) scale(1.04)"/>
+  <use href="#fir" transform="translate(716 234) scale(.34 .41)"/>
+  <use href="#chalet" transform="translate(784 236) scale(.54)"/>
+  <use href="#fir" transform="translate(837 243) scale(.48 .55)"/>
+  <use href="#fir" transform="translate(873 237) scale(.73 .81)"/>
+  <use href="#chalet" transform="translate(1389 225) scale(.72)"/>
+  <use href="#fir" transform="translate(1476 245) scale(.66 .9)"/>
+  <path fill="url(#snow)" d="M0 249Q118 222 301 255C493 294 653 211 856 233S1206 258 1340 227T1600 224V330H0Z"/>
+  <path fill="#f7fbff" d="M457 256c103-16 195 1 74 20s-7 41 24 54H406q-70-39 62-57t-11-17Z"/>
+  <path fill="#a5c5eb" opacity=".5" d="M497 259c70-1 93 6-4 18s-99 32 10 53h-34c-108-26-68-44 4-54s97-15 24-17Z"/>
+  <path fill="#93b5da" opacity=".55" d="M0 266l144 18L0 289Zm315 9 94 17-132-8Zm672 8 190-34-35 22Zm342-12 188-26-15 15Z"/>
+  <use href="#fir" transform="translate(-5 309) scale(1.31 1.39)"/>
+  <use href="#fir" transform="translate(76 282) scale(.82 .86)"/>
+  <use href="#fir" transform="translate(308 286) scale(.94 1.07)"/>
+  <use href="#fir" transform="translate(376 288) scale(.42 .55)"/>
+  <use href="#fir" transform="translate(1061 274) scale(.74 .85)"/>
+  <use href="#fir" transform="translate(1118 279) scale(.54 .66)"/>
+  <use href="#fir" transform="translate(1500 274) scale(.84 .93)"/>
+  <use href="#fir" transform="translate(1571 295) scale(1.18 1.27)"/>
+  <g transform="translate(308 86)">
+    <circle r="21" fill="url(#glow)"/>
+    <use href="#star" transform="scale(1.4)"/>
+    <path fill="none" stroke="#ffc96e" d="M-14 48q15 8 35 9M25 81q-21 10-54 10M-36 113q24 11 79 12M43 145q-27 12-91 11"/>
+    <use href="#light" x="-11" y="50"/><use href="#light" x="11" y="56"/>
+    <use href="#light" x="21" y="83"/><use href="#light" y="89"/><use href="#light" x="-23" y="91"/>
+    <use href="#light" x="-29" y="116"/><use href="#light" x="-10" y="121"/>
+    <use href="#light" x="13" y="124"/><use href="#light" x="36" y="125"/>
+    <use href="#light" x="39" y="147"/><use href="#light" x="13" y="153"/>
+    <use href="#light" x="-15" y="156"/><use href="#light" x="-39" y="156"/>
+  </g>
+  <path fill="url(#snow)" d="M0 290Q129 263 296 291T763 286Q935 239 1146 277T1600 252V330H0Z"/>
+  <path fill="#f7fbff" d="M0 305q198-14 474 25H0Zm540 25q272-56 534-31t526-2v33Z"/>
+  <use href="#star" x="134" y="74"/><use href="#star" x="413" y="112"/>
+  <use href="#star" x="664" y="77"/><use href="#star" x="1012" y="83"/>
+  <use href="#star" x="1283" y="135"/><use href="#star" x="1439" y="51"/>
+</svg>

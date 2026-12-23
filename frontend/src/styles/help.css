@@ -1,0 +1,46 @@
+.guide-search {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  margin-bottom: var(--panel-space);
+}
+
+.guide-search .search-input { max-width: 640px; }
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--panel-space);
+  align-items: start;
+}
+
+.guide-toc {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--sp-4));
+  padding: var(--sp-4);
+  max-height: calc(100svh - var(--topbar-h) - var(--sp-8));
+  overflow-y: auto;
+}
+
+.guide-toc h2 { margin-bottom: var(--sp-3); font-size: var(--fs-md); }
+.guide-toc ol { display: grid; gap: var(--sp-1); }
+.guide-toc a { display: block; padding: 8px 10px; border-radius: var(--radius-sm); color: var(--text); overflow-wrap: anywhere; }
+.guide-toc a[aria-current] { background: var(--brand-50); color: var(--brand-700); font-weight: var(--fw-semibold); }
+.guide-section-heading .btn { max-width: 100%; white-space: normal; height: auto; min-height: var(--control-h-sm); line-height: var(--lh-tight); padding-block: 6px; }
+.guide-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--panel-space); min-width: 0; }
+.guide-section { scroll-margin-top: calc(var(--topbar-h) + var(--panel-space)); overflow-wrap: anywhere; }
+.guide-section-heading { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: var(--sp-3); padding: var(--panel-space); }
+.guide-section-heading h2 { margin-bottom: var(--sp-2); }
+.guide-section-heading > div { flex: 1 1 240px; min-width: 0; }
+.guide-topic { border-top: 1px solid var(--border); }
+.guide-topic summary { cursor: pointer; padding: var(--sp-4) var(--panel-space); color: var(--text-strong); font-weight: var(--fw-medium); }
+.guide-topic[open] summary { color: var(--brand-700); }
+.guide-topic-body { padding: 0 var(--panel-space) var(--panel-space); line-height: 1.7; }
+.guide-topic-body ol { list-style: decimal; padding-left: var(--panel-space); display: grid; gap: var(--sp-2); }
+.guide-tip { margin-top: var(--sp-4); padding: var(--sp-3); background: var(--brand-25); border-radius: var(--radius-md); color: var(--brand-800); font-size: var(--fs-sm); }
+
+@media (max-width: 900px) {
+  .guide-layout { grid-template-columns: minmax(0, 1fr); }
+  .guide-toc { position: static; max-height: none; overflow-y: visible; }
+  .guide-toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

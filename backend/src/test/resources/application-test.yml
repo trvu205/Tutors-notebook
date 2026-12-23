@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:tutor-learning-test;MODE=MySQL;DB_CLOSE_DELAY=-1;NON_KEYWORDS=YEAR,MONTH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  sql:
+    init:
+      mode: never
+logging:
+  level:
+    org.hibernate.SQL: warn
+    org.springframework.boot.security.autoconfigure: error
+app:
+  jwt:
+    secret: isolated-test-secret-not-for-production-1234567890
+  file:
+    upload-dir: ./target/test-uploads

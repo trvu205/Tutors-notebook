@@ -1,0 +1,242 @@
+/* Danh sách bài tập dùng chung cho giáo viên và học sinh */
+.assignments-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  container-type: inline-size;
+}
+
+.assignment-list-heading,
+.assignment-list-heading h1,
+.assignment-filters button,
+.assignment-person a {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.assignment-list-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: var(--sp-5) var(--panel-space);
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(100deg, var(--brand-25), var(--bg-surface) 72%);
+}
+
+.assignment-list-heading h1 {
+  font-size: var(--fs-2xl);
+  letter-spacing: -.03em;
+}
+
+.assignment-list-heading h1 svg {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--brand-600);
+}
+
+.assignment-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: var(--sp-3);
+  gap: var(--sp-2);
+}
+
+.assignment-filters button {
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 46px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: var(--fw-medium);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.assignment-filters button:hover { background: var(--bg-hover); }
+.assignment-filters button[aria-pressed="true"] {
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+  color: var(--brand-700);
+  font-weight: var(--fw-semibold);
+}
+
+.assignment-filters .num {
+  min-width: 28px;
+  padding: 2px 7px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-full);
+}
+
+.assignment-filters button[aria-pressed="true"] .num {
+  color: var(--text-on-brand);
+  background: var(--brand-600);
+}
+
+.assignment-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 24%) 190px;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--panel-space);
+}
+
+.assignment-tools .search-input input::placeholder { opacity: 1; color: var(--text-muted); }
+.assignment-tools .select { min-width: 0; text-overflow: ellipsis; }
+.assignment-error { padding: var(--panel-space); display: grid; justify-items: start; gap: var(--sp-3); }
+
+.assignment-table {
+  table-layout: fixed;
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.assignment-table :is(th, td) {
+  padding: var(--sp-4) var(--sp-3);
+  border-top: 1px solid var(--border);
+}
+
+.assignment-table th {
+  padding-block: var(--sp-3);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-weight: var(--fw-semibold);
+}
+
+.assignment-table :is(th, td):first-child { padding-left: var(--panel-space); }
+.assignment-table th:nth-child(2) { width: 21%; }
+.assignment-table th:nth-child(3) { width: 188px; }
+.assignment-table th:nth-child(4) { width: 94px; }
+.assignment-table th:last-child { width: 215px; }
+.assignment-count { text-align: center; }
+.assignment-table tbody tr { position: relative; }
+.assignment-table tbody tr:hover,
+.assignment-table tbody tr:focus-within { background: var(--brand-25); }
+.assignment-table tbody tr:last-child td:first-child { border-bottom-left-radius: var(--radius-panel); }
+.assignment-table tbody tr:last-child td:last-child { border-bottom-right-radius: var(--radius-panel); }
+.assignment-name a { color: var(--text-strong); font-weight: var(--fw-semibold); }
+.assignment-name a:hover { color: var(--brand-700); }
+
+/* Mở chi tiết khi bấm vào hàng, giữ liên kết hồ sơ học sinh riêng. */
+.assignment-name a::after { content: ""; position: absolute; inset: 0; }
+.assignment-name svg {
+  position: absolute;
+  right: var(--panel-space);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.assignment-person a {
+  position: relative;
+  gap: var(--sp-2);
+  width: fit-content;
+  max-width: 100%;
+  font-weight: var(--fw-medium);
+}
+
+.assignment-due time { display: block; }
+.assignment-due .tag { margin-top: var(--sp-1); }
+.assignment-table .tag { border-radius: var(--radius-full); padding: 3px 10px; gap: 6px; }
+.assignment-status .tag svg { width: 17px; height: 17px; flex: none; }
+.assignment-status .tag { white-space: normal; }
+.assignment-status:last-child { padding-right: 48px; }
+.assignment-mobile-label { display: none; }
+.assignment-results .pagination { flex-wrap: wrap; }
+.assignment-results .pagination-pages { flex-wrap: wrap; }
+
+/* Nút nộp nhanh phải nằm trên vùng liên kết mở chi tiết của cả hàng. */
+.student-assignments th:nth-child(4) { width: 174px; }
+.student-assignments th:last-child { width: 150px; }
+.assignment-action { text-align: right; }
+.assignment-action .btn { position: relative; min-width: 108px; min-height: 38px; }
+@container (width > 850px) {
+  .student-assignments td.assignment-action { padding-right: var(--panel-space); }
+}
+.assignment-subject { color: var(--text-muted); }
+
+@container (max-width: 850px) {
+  .assignment-table,
+  .assignment-table tbody { display: block; }
+  .assignment-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .assignment-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title title" "student status" "due count";
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-4) var(--panel-space);
+    border-top: 1px solid var(--border);
+  }
+  .assignment-table tbody tr td,
+  .assignment-table tbody tr td:first-child { border: 0; padding: 0; }
+  .assignment-table tbody tr .assignment-name { grid-area: title; padding-right: 30px; font-size: var(--fs-md); }
+  .assignment-name svg { top: 29px; }
+  .assignment-person { grid-area: student; }
+  .assignment-status:last-child { grid-area: status; justify-self: end; padding-right: 0; }
+  .assignment-count { grid-area: count; justify-self: end; color: var(--text-muted); }
+  .assignment-due { grid-area: due; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .assignment-due .tag { margin: 0; }
+  .assignment-mobile-label { display: inline; color: var(--text-muted); }
+  .student-assignments .assignment-table tbody tr {
+    grid-template-areas: "title title" "subject status" "due action";
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .student-assignments .assignment-table tbody tr .assignment-name { padding-right: 0; }
+  .assignment-subject { grid-area: subject; }
+  .student-assignments .assignment-status { grid-area: status; justify-self: end; }
+  .assignment-action { grid-area: action; }
+}
+
+@container (max-width: 680px) {
+  .assignment-list-heading { padding-block: var(--sp-4); }
+  .assignment-list-heading h1 { font-size: var(--fs-xl); gap: var(--sp-2); }
+  .assignment-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: var(--sp-2); }
+  .assignment-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+  .assignment-tools .search-input { grid-column: 1 / -1; }
+}
+
+@container (max-width: 500px) {
+  .assignment-table tbody tr {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "title title" "student student" "due due" "count status";
+  }
+  .assignment-count { justify-self: start; }
+  .assignment-due { margin-block: 2px; }
+  .assignment-tools .select { padding-left: 8px; padding-right: 24px; background-position: right 5px center; }
+  .assignment-filters button { justify-content: space-between; padding-inline: 10px; }
+  .assignment-filters svg { display: none; }
+  .student-assignments .assignment-table tbody tr {
+    grid-template-areas: "title title" "subject subject" "due due" "status action";
+  }
+  .student-assignments .assignment-status { justify-self: start; }
+}
+
+@container (max-width: 385px) {
+  .assignment-list-heading h1 svg { display: none; }
+  .assignment-filters button { padding: 6px; gap: 4px; }
+  .assignment-filters .num { min-width: 24px; padding-inline: 4px; }
+}
+
+@container (max-width: 344px) {
+  .assignment-tools { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container (max-width: 310px) {
+  .student-assignments .assignment-status .tag { font-size: var(--fs-sm); padding-inline: 6px; }
+  .assignment-list-heading .btn { width: 100%; }
+  .assignment-filters button { flex-wrap: wrap; justify-content: center; }
+  .assignment-table tbody tr { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "student" "due" "status" "count"; }
+  .assignment-status:last-child { justify-self: start; }
+}

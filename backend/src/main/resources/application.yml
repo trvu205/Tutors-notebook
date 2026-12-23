@@ -1,0 +1,84 @@
+server:
+  port: 8080
+  # Chỉ đặt FORWARD_HEADERS_STRATEGY=native khi backend chạy SAU reverse proxy tin cậy (VD Render):
+  # khi đó IP thật của client (dùng cho giới hạn đăng nhập theo IP) lấy từ X-Forwarded-For.
+  # Chạy trực tiếp ra Internet mà bật thì client có thể giả mạo IP.
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  tomcat:
+    # Drain a bounded rejected upload so clients can receive the HTTP error.
+    max-swallow-size: ${UPLOAD_MAX_SWALLOW_SIZE_MB:20}MB
+  # Nén gzip response JSON/text (danh sách học sinh, buổi học, bài tập...) -> tải nhanh hơn trên mạng chậm.
+  # File tải xuống (octet-stream) và ảnh QR không nằm trong mime-types nên không bị nén lại.
+  compression:
+    enabled: ${HTTP_COMPRESSION_ENABLED:true}
+    mime-types: application/json,application/problem+json,text/plain
+    min-response-size: 1KB
+  # Không lộ thông tin lỗi nội bộ trong trang lỗi mặc định của Spring
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+spring:
+  datasource:
+    # DB_SSL_PARAMS: mặc định giữ cấu hình local; DB ở máy chủ khác nên đặt "sslMode=REQUIRED" (hoặc VERIFY_IDENTITY).
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:tutor_management}?${DB_SSL_PARAMS:useSSL=false&allowPublicKeyRetrieval=true}&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    # Log từng câu SQL chỉ dùng khi debug (SHOW_SQL=true); production để tắt.
+    show-sql: ${SHOW_SQL:false}
+    open-in-view: false
+    properties:
+      hibernate:
+        # Production chạy trên TiDB Cloud: cần dialect riêng cho câu lệnh khóa dòng
+        dialect_resolvers: com.example.tutormanagement.config.TiDbDialectResolver
+        format_sql: ${SHOW_SQL:false}
+        jdbc:
+          time_zone: UTC
+
+  servlet:
+    multipart:
+      max-file-size: ${FILE_MAX_SIZE_MB:5}MB
+      # Include multipart headers and the optional note in the request budget.
+      max-request-size: ${FILE_MAX_REQUEST_SIZE_MB:12}MB
+
+app:
+  registration:
+    google-client-id: ${GOOGLE_CLIENT_ID:}
+    google-client-secret: ${GOOGLE_CLIENT_SECRET:}
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  file:
+    upload-dir: ${FILE_UPLOAD_DIR:./uploads}
+    # Chống làm đầy MySQL: tổng dung lượng mỗi tài khoản được tải lên mỗi ngày (MB, 0 = tắt)
+    daily-quota-mb: ${FILE_DAILY_QUOTA_MB:200}
+    # Số lần nộp tối đa cho 1 bài tập, tính riêng bài học sinh nộp và tài liệu giáo viên đính kèm (0 = tắt)
+    max-submissions-per-assignment: ${FILE_MAX_SUBMISSIONS_PER_ASSIGNMENT:20}
+  # Tích hợp AI (tạo bài tập, hỗ trợ chấm, tổng hợp tiến bộ). Không đặt key thật ở đây — lấy từ GEMINI_API_KEY.
+  # Thiếu key: ứng dụng vẫn chạy bình thường, các nút AI bị khóa và API AI trả 502 kèm hướng dẫn.
+  ai:
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.6-flash}
+      # Model dự phòng khi model chính quá tải (503) hoặc hết hạn mức (429). Để trống để tắt.
+      fallback-model: ${GEMINI_FALLBACK_MODEL:gemini-3.5-flash-lite}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:90}
+    daily-limit-per-teacher: ${AI_DAILY_LIMIT:60}
+
+# Health check công khai cho dịch vụ ping (UptimeRobot/cron-job.org) giữ server Render không ngủ.
+# Chỉ mở endpoint health và chỉ trả trạng thái tổng (UP/DOWN), không lộ thông tin DB/ổ đĩa.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

@@ -1,0 +1,212 @@
+/* Trang Học phí của giáo viên: tổng quan trong tháng + danh sách thu tiền.
+   Bố cục đổi theo bề rộng khung (container) vì sidebar làm khung hẹp hơn màn hình. */
+.tuition-sub {
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+
+/* ---------- Tổng quan ---------- */
+.tuition-summary {
+  container-type: inline-size;
+  padding: var(--panel-space);
+}
+
+.tuition-summary dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4) var(--panel-space);
+}
+
+.tuition-summary dl > div + div {
+  padding-left: var(--panel-space);
+  border-left: 1px solid var(--border);
+}
+
+.tuition-summary dt {
+  color: var(--text-muted);
+}
+
+.tuition-summary dd.num {
+  margin-top: var(--sp-1);
+  color: var(--text-strong);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+}
+
+.tuition-summary .tuition-summary-main dd.num {
+  color: var(--brand-800);
+  font-size: 32px;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+
+.tuition-rate {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tuition-rate .progress {
+  flex: 1;
+}
+
+@container (max-width: 560px) {
+  .tuition-summary dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tuition-summary .tuition-summary-main {
+    grid-column: 1 / -1;
+  }
+
+  .tuition-summary dl > div:nth-child(2) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ---------- Danh sách ---------- */
+.tuition-toolbar {
+  justify-content: space-between;
+}
+
+.tuition-toolbar .search-input {
+  flex: 1 1 220px;
+  max-width: 340px;
+}
+
+.tuition-toolbar .search-input input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.tuition-list {
+  container-type: inline-size;
+  border-top: 1px solid var(--border);
+}
+
+.tuition-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 136px 156px 240px;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-4) var(--panel-space);
+}
+
+.tuition-row + .tuition-row {
+  border-top: 1px solid var(--border);
+}
+
+.tuition-row:hover {
+  background: var(--brand-25);
+}
+
+.tuition-student {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.tuition-student > div {
+  min-width: 0;
+}
+
+.tuition-student a {
+  color: var(--text-strong);
+  font-weight: var(--fw-semibold);
+  overflow-wrap: anywhere;
+}
+
+.tuition-row .tuition-sub {
+  display: block;
+}
+
+.tuition-amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tuition-amount strong {
+  color: var(--text-strong);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+}
+
+.tuition-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-1);
+}
+
+.tuition-collect,
+.tuition-cancel {
+  min-width: 142px;
+}
+
+.tuition-collect {
+  border-color: var(--brand-600);
+  color: var(--brand-700);
+}
+
+.tuition-collect:hover:not(:disabled) {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: var(--text-on-brand);
+}
+
+.tuition-cancel {
+  color: var(--text-muted);
+}
+
+/* Khung vừa: nút xuống dòng dưới để tên và cách tính không bị ép */
+@container (max-width: 800px) {
+  .tuition-row {
+    grid-template-columns: minmax(0, 1fr) 136px 156px;
+  }
+
+  .tuition-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Điện thoại: tên | số tiền, rồi trạng thái | nút */
+@container (max-width: 520px) {
+  .tuition-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--sp-3);
+  }
+
+  .tuition-student {
+    grid-column: 1 / -1;
+  }
+
+  .tuition-actions .btn {
+    flex: 1;
+  }
+
+  .tuition-actions .btn-ghost {
+    border-color: var(--border-strong);
+  }
+}
+
+@media (max-width: 640px) {
+  .tuition-toolbar .search-input {
+    max-width: none;
+  }
+
+  .tuition-toolbar .segmented {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  /* 3 mục (không có "Chưa phát sinh") thì vừa một hàng */
+  .tuition-toolbar .segmented:not(:has(button:nth-child(4))) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

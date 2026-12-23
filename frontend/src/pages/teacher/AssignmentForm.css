@@ -1,0 +1,182 @@
+/* Dùng chung cho giao bài từ danh sách, sửa từ chi tiết và thao tác ở hồ sơ học sinh. */
+.modal.modal-assignment { max-width: 960px; }
+.modal-assignment .modal-header {
+  background: linear-gradient(100deg, var(--brand-25), var(--bg-surface) 72%);
+  padding: 14px var(--panel-space);
+}
+
+.modal-assignment .modal-header h2,
+.assignment-form h3,
+.assignment-recipient,
+.assignment-material,
+.assignment-form-actions,
+.assignment-form .question-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.modal-assignment .modal-header h2 { font-size: var(--fs-xl); letter-spacing: -.025em; gap: var(--sp-3); }
+.modal-assignment .modal-header h2 svg {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  color: var(--brand-600);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.modal-assignment .modal-body:has(> .assignment-form) {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.assignment-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+
+.assignment-form-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--sp-4);
+  padding: var(--panel-space);
+}
+
+.assignment-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--panel-space);
+}
+
+.assignment-info,
+.assignment-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.assignment-info {
+  padding-right: var(--panel-space);
+  border-right: 1px solid var(--border);
+}
+
+.assignment-form h3 {
+  flex-wrap: wrap;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -.015em;
+}
+
+.assignment-form h3 svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  color: var(--brand-600);
+}
+
+.assignment-form .field-hint,
+.assignment-form .opt,
+.assignment-form .ai-box-sub { font-size: 14px; color: var(--text-muted); }
+.assignment-form :is(input, textarea)::placeholder { opacity: 1; color: var(--text-muted); }
+.assignment-form .input,
+.assignment-form .select,
+.assignment-form .textarea { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.assignment-form .subject-name-actions input { flex-basis: 100%; }
+.assignment-form .task-drop-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.assignment-form .task-drop-zone svg { width: 21px; height: 21px; }
+.assignment-form .task-drop-zone strong { font-weight: var(--fw-medium); }
+.assignment-form .task-drop-zone + .link-btn { align-self: flex-start; }
+.assignment-form .field [role="alert"], .assignment-form .req { color: var(--danger-600); }
+.assignment-recipient,
+.assignment-material {
+  min-height: var(--control-h);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  background: var(--bg-subtle);
+  font-weight: var(--fw-medium);
+}
+.assignment-material svg { flex: none; color: var(--brand-600); }
+.assignment-form .ai-box { margin-top: var(--sp-5); border-style: solid; }
+.assignment-form .ai-box-toggle { gap: 10px; padding-block: 10px; }
+.assignment-form .ai-box-sub { flex: 1; }
+.assignment-form .ai-grid { min-width: 0; }
+.assignment-form .questions-editor {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--border);
+}
+.assignment-form .questions-editor-head > div { flex: 1 1 280px; }
+.assignment-form .questions-editor-head p { margin-top: 4px; }
+.assignment-form .question-card { gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--radius-md); }
+.assignment-form .question-toggle {
+  min-width: 0;
+  flex: 1;
+  padding: 6px 0;
+  background: none;
+  border: none;
+  text-align: left;
+  color: var(--brand-700);
+}
+.assignment-form .question-toggle svg, .assignment-form .question-number { flex: none; }
+.assignment-form .question-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.assignment-form .question-summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+
+.assignment-form-footer {
+  flex: none;
+  padding: var(--sp-3) var(--panel-space);
+  padding-bottom: max(var(--sp-3), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.assignment-form-footer .alert { margin-bottom: var(--sp-2); max-height: 20dvh; overflow: auto; }
+.assignment-form-actions { justify-content: flex-end; }
+.assignment-form-actions .field-hint { margin-right: auto; }
+
+@media (min-width: 761px) and (max-height: 810px) {
+  .modal-assignment .modal-header, .assignment-form-footer { padding-block: 10px; }
+  .assignment-form-scroll { padding-block: var(--sp-4); }
+  .assignment-info, .assignment-content { gap: var(--sp-3); }
+  .assignment-form .task-drop-zone { padding-block: 10px; }
+  .assignment-form .ai-box, .assignment-form .questions-editor { margin-top: var(--sp-3); }
+  .assignment-form .questions-editor { padding-top: var(--sp-3); }
+  .assignment-form #assignment-desc { height: 68px; }
+}
+
+@media (max-width: 760px) {
+  .assignment-fields { grid-template-columns: minmax(0, 1fr); }
+  .assignment-info { padding: 0 0 var(--sp-4); border: 0; border-bottom: 1px solid var(--border); }
+  .assignment-info, .assignment-content { gap: var(--sp-3); }
+  .modal-assignment .modal-header { padding-block: 10px; }
+  .modal-assignment .modal-header h2 { font-size: var(--fs-lg); }
+  .assignment-form .ai-box-sub, .assignment-form .question-summary { display: none; }
+  .assignment-form .ai-box-chevron { margin-left: auto; }
+  .assignment-form .question-card-grid { grid-template-columns: minmax(0, 1fr); }
+  .assignment-form .question-card { padding: var(--sp-2); }
+  .assignment-form .question-card-head { gap: 4px; }
+  .assignment-form .question-points { width: 104px; }
+  .assignment-form .question-toggle { gap: 2px; }
+  .assignment-form .questions-editor-head .btn { width: 100%; }
+}
+
+@media (max-width: 410px) {
+  .assignment-form .ai-grid { grid-template-columns: minmax(0, 1fr); }
+  .assignment-form .ai-span-2 { grid-column: auto; }
+  .assignment-form-actions .field-hint { display: none; }
+  .assignment-form-actions .btn-primary { flex: 1; }
+}

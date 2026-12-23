@@ -1,0 +1,313 @@
+### =============================================================
+### requests.http - Debug tung buoc thu cong (IntelliJ HTTP Client)
+### Dung khi can xem chi tiet response o 1 buoc cu the.
+### Muon chay TOAN BO nhanh, thong ke PASS/FAIL -> dung test.ps1
+### Chay lan luot TU TREN XUONG DUOI (cac request sau phu thuoc bien
+### global duoc set boi request truoc: teacherAToken, student1Id...)
+### =============================================================
+
+### ===== NHOM A: Dang ky / dang nhap =====
+
+### A1. Register Teacher A
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "gv1@test.com",
+  "password": "12345678",
+  "name": "Nguyen Van A"
+}
+
+> {% client.global.set("teacherAToken", response.body.accessToken); %}
+
+### A1b. Login Teacher A (dung khi email da ton tai, khoi can xoa DB)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "gv1@test.com",
+  "password": "12345678"
+}
+
+> {% client.global.set("teacherAToken", response.body.accessToken); %}
+
+### A2. Register trung email -> PHAI 409
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "gv1@test.com",
+  "password": "12345678",
+  "name": "Trung ten"
+}
+
+### A3. Login sai mat khau -> PHAI 401
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "gv1@test.com",
+  "password": "sai-mat-khau"
+}
+
+
+### ===== NHOM B: Teacher A - CRUD hoc sinh =====
+
+### B1. Tao Student 1
+POST http://localhost:8080/api/students
+Authorization: Bearer {{teacherAToken}}
+Content-Type: application/json
+
+{
+  "name": "Hoc Sinh Mot",
+  "phone": "0901234567"
+}
+
+> {% client.global.set("student1Id", response.body.id); %}
+
+### B2. Tao tai khoan cho Student 1
+POST http://localhost:8080/api/students/{{student1Id}}/account
+Authorization: Bearer {{teacherAToken}}
+
+> {%
+    client.global.set("student1Username", response.body.username);
+    client.global.set("student1Password", response.body.password);
+%}
+
+### B3. Tao Student 2 (cung Teacher A -- dung de test Nhom H ben duoi)
+POST http://localhost:8080/api/students
+Authorization: Bearer {{teacherAToken}}
+Content-Type: application/json
+
+{
+  "name": "Hoc Sinh Hai"
+}
+
+> {% client.global.set("student2Id", response.body.id); %}
+
+### B4. Tao tai khoan cho Student 2
+POST http://localhost:8080/api/students/{{student2Id}}/account
+Authorization: Bearer {{teacherAToken}}
+
+> {%
+    client.global.set("student2Username", response.body.username);
+    client.global.set("student2Password", response.body.password);
+%}
+
+
+### ===== NHOM C: Teacher A - buoi hoc / bai tap / nhan xet =====
+
+### C1. Tao buoi hoc cho Student 1
+POST http://localhost:8080/api/students/{{student1Id}}/sessions
+Authorization: Bearer {{teacherAToken}}
+Content-Type: application/json
+
+{
+  "sessionDate": "2026-08-10",
+  "duration": 90,
+  "note": "Buoi dau"
+}
+
+### C2. Giao bai tap cho Student 1
+POST http://localhost:8080/api/students/{{student1Id}}/assignments
+Authorization: Bearer {{teacherAToken}}
+Content-Type: application/json
+
+{
+  "title": "Bai tap chuong 1",
+  "description": "Lam bai 1-10",
+  "deadline": "2030-01-01T10:00:00"
+}
+
+> {% client.global.set("assignment1Id", response.body.id); %}
+
+### C3. Giao bai tap cho Student 2 (dung de test Nhom D10 va Nhom H)
+POST http://localhost:8080/api/students/{{student2Id}}/assignments
+Authorization: Bearer {{teacherAToken}}
+Content-Type: application/json
+
+{
+  "title": "Bai rieng Hoc Sinh Hai",
+  "deadline": "2030-01-01T10:00:00"
+}
+
+> {% client.global.set("assignment2Id", response.body.id); %}
+
+### C4. Viet nhan xet cho Student 1
+POST http://localhost:8080/api/students/{{student1Id}}/comments
+Authorization: Bearer {{teacherAToken}}
+Content-Type: application/json
+
+{
+  "content": "Con hoc rat cham chi"
+}
+
+
+### ===== NHOM D: Student 1 - luong tu phuc vu =====
+
+### D1. Student 1 login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{student1Username}}",
+  "password": "{{student1Password}}"
+}
+
+> {% client.global.set("student1Token", response.body.accessToken); %}
+
+### D2. Student 1 xem dashboard -> PHAI 200
+GET http://localhost:8080/api/student/dashboard
+Authorization: Bearer {{student1Token}}
+
+### D3. Student 1 xem profile -> PHAI 200
+GET http://localhost:8080/api/student/profile
+Authorization: Bearer {{student1Token}}
+
+### D4. Student 1 xem danh sach bai tap -> PHAI 200
+GET http://localhost:8080/api/student/assignments
+Authorization: Bearer {{student1Token}}
+
+### D5. Student 1 nop bai (multipart) -> PHAI 201
+POST http://localhost:8080/api/assignments/{{assignment1Id}}/submissions
+Authorization: Bearer {{student1Token}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="content"
+
+Bai lam cua em a
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="baitap.pdf"
+Content-Type: application/pdf
+
+Noi dung bai lam mau (validate chi dua vao duoi file .pdf/.doc/.docx/.jpg/.jpeg/.png, khong doc noi dung that)
+--WebAppBoundary--
+
+> {% client.global.set("submission1Id", response.body.id); %}
+
+### D6. Student 1 xem lich su buoi hoc -> PHAI 200
+GET http://localhost:8080/api/student/sessions
+Authorization: Bearer {{student1Token}}
+
+### D7. Student 1 xem nhan xet -> PHAI 200
+GET http://localhost:8080/api/student/comments
+Authorization: Bearer {{student1Token}}
+
+### D8. Student 1 xem bai tap cua Student 2 -> PHAI 404
+GET http://localhost:8080/api/student/assignments/{{assignment2Id}}
+Authorization: Bearer {{student1Token}}
+
+
+### ===== NHOM E: Teacher A - cham diem =====
+
+### E1. Teacher A cham diem
+PATCH http://localhost:8080/api/submissions/{{submission1Id}}/grade
+Authorization: Bearer {{teacherAToken}}
+Content-Type: application/json
+
+{
+  "score": 9,
+  "feedback": "Lam tot"
+}
+
+### E2. Cham diem 11 (>10) -> PHAI 400
+PATCH http://localhost:8080/api/submissions/{{submission1Id}}/grade
+Authorization: Bearer {{teacherAToken}}
+Content-Type: application/json
+
+{
+  "score": 11,
+  "feedback": "qua max"
+}
+
+
+### ===== NHOM F: Ranh gioi vai tro =====
+
+### F1. Khong co token -> PHAI 401
+GET http://localhost:8080/api/students
+
+### F2. Student goi API cua Teacher -> PHAI 401
+GET http://localhost:8080/api/students
+Authorization: Bearer {{student1Token}}
+
+### F3. Teacher goi API cua Student -> PHAI 401
+GET http://localhost:8080/api/student/profile
+Authorization: Bearer {{teacherAToken}}
+
+
+### ===== NHOM G: MULTI-TENANT - Teacher B vs Teacher A =====
+
+### G1. Register Teacher B
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "gv2@test.com",
+  "password": "12345678",
+  "name": "Tran Thi B"
+}
+
+> {% client.global.set("teacherBToken", response.body.accessToken); %}
+
+### G2. Teacher B xem hoc sinh cua Teacher A -> PHAI 404
+GET http://localhost:8080/api/students/{{student1Id}}
+Authorization: Bearer {{teacherBToken}}
+
+### G3. Teacher B xoa hoc sinh cua Teacher A -> PHAI 404
+DELETE http://localhost:8080/api/students/{{student1Id}}
+Authorization: Bearer {{teacherBToken}}
+
+### G4. Teacher B xem bai tap chi tiet cua Teacher A -> PHAI 404
+GET http://localhost:8080/api/assignments/{{assignment1Id}}
+Authorization: Bearer {{teacherBToken}}
+
+### G5. Teacher B cham diem bai cua Teacher A -> PHAI 404
+PATCH http://localhost:8080/api/submissions/{{submission1Id}}/grade
+Authorization: Bearer {{teacherBToken}}
+Content-Type: application/json
+
+{
+  "score": 1,
+  "feedback": "trai phep"
+}
+
+### G6. Teacher B tai file bai nop cua Teacher A -> PHAI 404
+GET http://localhost:8080/api/submissions/{{submission1Id}}/download
+Authorization: Bearer {{teacherBToken}}
+
+
+### ===== NHOM H: MULTI-TENANT - Student 1 vs Student 2 (CUNG Teacher A) =====
+### Quan trong hon Nhom G vi 2 hoc sinh nay cung 1 giao vien -- phai chan
+### theo dung studentId, khong duoc chi dua vao teacherId.
+
+### H1. Student 2 login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{student2Username}}",
+  "password": "{{student2Password}}"
+}
+
+> {% client.global.set("student2Token", response.body.accessToken); %}
+
+### H2. Student 2 xem bai tap cua Student 1 -> PHAI 404
+GET http://localhost:8080/api/student/assignments/{{assignment1Id}}
+Authorization: Bearer {{student2Token}}
+
+### H3. Student 2 tai file bai nop cua Student 1 -> PHAI 404
+GET http://localhost:8080/api/submissions/{{submission1Id}}/download
+Authorization: Bearer {{student2Token}}
+
+### H4. Student 2 nop bai ho Student 1 -> PHAI 404
+POST http://localhost:8080/api/assignments/{{assignment1Id}}/submissions
+Authorization: Bearer {{student2Token}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="baitap2.pdf"
+Content-Type: application/pdf
+
+Bai lam cua hoc sinh 2
+--WebAppBoundary--

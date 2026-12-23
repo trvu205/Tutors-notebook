@@ -1,0 +1,249 @@
+/* Khung Tổng quan dùng cùng tiêu đề và khoảng cách với Bài tập, Điểm số, Buổi học. */
+.dashboard-overview { color: var(--text-strong); overflow-wrap: anywhere; }
+.overview-title, .overview-actions, .overview-heading, .overview-heading h2,
+.overview-footer, .overview-balance, .overview-row, .overview-payments, .overview-lesson-body {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.overview-title { gap: var(--sp-2) var(--sp-4); }
+.overview-title time { text-transform: capitalize; }
+.overview-title time, .overview-heading p, .overview-time span, .overview-footer,
+.overview-students time, .overview-amount span, .overview-row p, .overview-note, .overview-empty {
+  color: var(--text-muted);
+}
+.overview-greeting { color: var(--brand-700); font-weight: var(--fw-semibold); }
+
+/* Mỗi số liệu là một liên kết tới trang tương ứng. */
+.overview-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.overview-metrics a {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: var(--sp-4) var(--panel-space);
+  color: var(--text-muted);
+  font-weight: var(--fw-medium);
+  position: relative;
+}
+.overview-metrics a + a { border-left: 1px solid var(--border); }
+.overview-metrics a:first-child { border-bottom-left-radius: inherit; }
+.overview-metrics a:last-child { border-bottom-right-radius: inherit; }
+.overview-metrics a:hover, .overview-metrics a:focus-visible {
+  background: var(--brand-25);
+  color: var(--brand-700);
+  text-decoration: none;
+}
+.overview-metrics a > span { display: flex; align-items: center; gap: var(--sp-2); padding-right: 12px; }
+.overview-metrics a > span svg { color: var(--brand-600); width: 19px; height: 19px; flex: none; }
+.overview-metrics a > svg { position: absolute; right: var(--sp-4); top: calc(50% - 8px); width: 16px; height: 16px; }
+.overview-metrics strong, .overview-amount strong {
+  color: var(--brand-800);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.overview-metrics small { color: var(--text-muted); font-size: var(--fs-base); font-weight: var(--fw-medium); }
+.overview-metrics .is-needed strong, .overview-metrics .is-needed > span svg { color: var(--warning-600); }
+
+.overview-grid, .overview-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+.overview-grid { grid-template-columns: minmax(0, 1.45fr) minmax(365px, 1fr); }
+.overview-card { min-width: 0; container-type: inline-size; }
+.overview-heading, .overview-footer, .overview-balance { justify-content: space-between; }
+.overview-heading {
+  padding: var(--sp-4) var(--panel-space);
+  border-bottom: 1px solid var(--border);
+  min-height: 70px;
+}
+.overview-heading h2 { font-size: var(--fs-lg); letter-spacing: -.02em; flex-wrap: nowrap; }
+.overview-heading h2 svg { width: 22px; height: 22px; color: var(--brand-600); flex: none; }
+.overview-heading p { margin-top: 3px; font-size: var(--fs-sm); }
+.overview-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: none;
+  color: var(--brand-600);
+  background: none;
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+.overview-link svg { width: 16px; height: 16px; }
+.overview-link:hover, .overview-name:hover {
+  color: var(--brand-800);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.overview-empty { padding: var(--panel-space); }
+.overview-card .tag, .overview-card .subject-color-chip {
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  padding: 3px 10px;
+  max-width: 100%;
+}
+
+/* Lịch tuần */
+.overview-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--panel-space);
+  border-bottom: 1px solid var(--border);
+}
+.overview-week button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 7px 0 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+.overview-week strong { font-size: var(--fs-lg); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.overview-week button:hover, .overview-week [aria-current="date"] { background: var(--brand-50); color: var(--brand-700); }
+.overview-week button[aria-pressed="true"] { color: var(--text-on-brand); background: var(--brand-600); }
+.overview-week button[aria-pressed="true"] strong { color: inherit; }
+.overview-dots { display: flex; align-items: center; height: 7px; gap: 3px; }
+.overview-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 12%);
+}
+.overview-week [aria-pressed="true"] i { box-shadow: 0 0 0 1px rgb(255 255 255 / 68%); }
+.overview-free {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--panel-space);
+}
+.overview-free > svg { color: var(--brand-600); width: 25px; height: 25px; flex: none; }
+.overview-free strong { display: block; font-weight: var(--fw-medium); }
+.overview-free .overview-link { margin-top: 4px; }
+.overview-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+  padding: var(--sp-3) var(--panel-space);
+  font-size: var(--fs-sm);
+}
+.overview-footer strong { color: var(--text-strong); }
+.overview-lesson {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  gap: var(--sp-3);
+  align-items: start;
+}
+.overview-time span { display: block; font-size: var(--fs-sm); }
+.overview-lesson-body { gap: 5px var(--sp-2); min-width: 0; }
+.overview-lesson-body .overview-note { flex-basis: 100%; }
+.overview-note {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Buổi học sắp tới, bài tập, học sinh và nhận xét */
+.overview-list li + li { border-top: 1px solid var(--border); }
+.overview-row, .overview-lesson, .overview-feedback li { padding: var(--sp-4) var(--panel-space); }
+.overview-row { gap: 8px var(--sp-3); }
+.overview-name, .overview-row strong { font-weight: var(--fw-semibold); }
+.overview-name, .overview-row { color: var(--text-strong); }
+a.overview-row:hover, a.overview-row:focus-visible {
+  color: var(--brand-700);
+  text-decoration: none;
+  background: var(--brand-25);
+}
+.overview-work .overview-row > div { flex: 1 1 165px; }
+.overview-work .overview-row p { margin-top: 3px; font-size: var(--fs-sm); }
+.overview-students .overview-row { flex-wrap: nowrap; }
+.overview-students strong { flex: 1; }
+.overview-students time { font-size: var(--fs-sm); white-space: nowrap; }
+.overview-upcoming .overview-row { flex-wrap: nowrap; align-items: start; }
+.overview-date {
+  display: grid;
+  text-align: center;
+  flex: none;
+  min-width: 58px;
+  padding: 5px;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+.overview-date span { font-weight: var(--fw-medium); font-size: var(--fs-xs); }
+.overview-feedback .comment-meta { justify-content: space-between; }
+.overview-feedback .comment-meta strong { font-size: var(--fs-base); }
+
+/* Học phí */
+.overview-tuition-body { padding: var(--panel-space); }
+.overview-amount { display: grid; gap: 4px; }
+.overview-rate {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-block: var(--sp-3) var(--sp-4);
+  color: var(--brand-700);
+  font-weight: var(--fw-semibold);
+}
+.overview-rate .progress { flex: 1; height: 8px; }
+.overview-rate .progress-bar { background: var(--brand-600); }
+.overview-balance { padding-top: var(--sp-4); border-top: 1px solid var(--border); }
+.overview-balance strong { font-size: var(--fs-md); }
+.overview-payments { margin-top: var(--sp-3); }
+
+@container (max-width: 870px) {
+  .overview-grid { grid-template-columns: minmax(0, 1fr); }
+  .overview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview-metrics a:nth-child(3) { border-left: 0; border-bottom-left-radius: inherit; }
+  .overview-metrics a:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .overview-metrics a:first-child { border-radius: 0; }
+}
+@container (max-width: 660px) {
+  .overview-actions { flex: 1 0 100%; }
+  .overview-actions .btn { flex: auto; padding-inline: var(--sp-2); }
+  .overview-metrics a { padding: var(--sp-3) var(--sp-4); }
+  .overview-metrics strong { font-size: var(--fs-xl); }
+  .overview-metrics a > svg { right: 8px; }
+}
+@container (max-width: 530px) {
+  .overview-heading { padding-block: var(--sp-3); min-height: 0; }
+  .overview-heading h2 { font-size: var(--fs-md); }
+  .overview-week { gap: 4px; padding-inline: var(--sp-3); }
+  .overview-lesson { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+  .overview-lesson-body { grid-column: 1 / -1; grid-row: 2; }
+  .overview-time span { display: inline; margin-left: var(--sp-2); }
+  .overview-metrics a > span { padding-right: 0; font-size: var(--fs-sm); gap: 5px; }
+  .overview-metrics a > svg { display: none; }
+}
+@container (max-width: 385px) {
+  .overview-actions { flex-wrap: wrap; }
+  .overview-metrics a { padding: var(--sp-3); }
+  .overview-title { width: 100%; justify-content: space-between; }
+  .overview-week { gap: 2px; padding-inline: 6px; }
+  .overview-students .overview-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--sp-3); }
+  .overview-students .avatar { grid-row: span 2; }
+  .overview-students time { grid-column: 2; }
+}
+@container (max-width: 330px) {
+  .overview-heading { align-items: start; }
+  .overview-heading h2 svg, .overview-metrics a > span svg { display: none; }
+  .overview-time span { display: block; margin-left: 0; }
+  .overview-week strong { font-size: var(--fs-md); }
+  .overview-link { font-size: var(--fs-sm); }
+}
